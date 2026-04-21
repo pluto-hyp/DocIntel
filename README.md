@@ -3,7 +3,7 @@
 **AI-Powered Intelligent Document Assistant & Knowledge Platform**  
 *Turn your PDFs, research papers, lecture notes, and documents into an interactive AI knowledge base.*
 
-![DocIntel AI Dashboard](https://via.placeholder.com/800x400/1a1a2e/ffffff?text=DocIntel+AI+Dashboard)  
+![DocIntel AI Dashboard](https://cdn.dribbble.com/userupload/45788503/file/b1676f6d71c218be5825d216432d1398.png?resize=752x&vertical=center)  
 *(inspired UI)*
 
 ## Overview.
@@ -64,7 +64,7 @@ The core is a **classic RAG pipeline**:
 4. User Query → Semantic Retrieval → Context Injection → LLM Generation
 5. Response with citations
 
-*(Add your RAG architecture diagram here once you have one)*
+![DocIntel RAG pipeline](https://miro.medium.com/v2/resize:fit:1200/1*eHoJ4Y5UAgt_T2YUSZ2D6Q.png)
 
 ## Installation & Setup.
 
@@ -139,15 +139,16 @@ docintel/
 ```
 
 ## Development Roadmap.
-[x] Project setup & authentication
-[ ] Document upload & parsing
-[ ] RAG pipeline (chunking + embeddings)
-[ ] Chat interface with streaming
-[ ] Document library & history
-[ ] Summarization & insights
-[ ] Multi-document support
-[ ] Deployment (Vercel + Render/Railway)
-[ ] Advanced features & polish
+
+- [x] Project setup & authentication
+- [ ] Document upload & parsing
+- [ ] RAG pipeline (chunking + embeddings)
+- [ ] Chat interface with streaming
+- [ ] Document library & history
+- [ ] Summarization & insights
+- [ ] Multi-document support
+- [ ] Deployment (Vercel + Render/Railway)
+- [ ] Advanced features & polish
 
 ## Deployment.
 - *Frontend*: Vercel
@@ -156,7 +157,7 @@ docintel/
 - *Local-only*: Run everything with Ollama + ChromaDB
 
 ## License.
-This project is licensed under the *MIT License — see the LICENSE file for details*.
+This project is licensed under the **MIT License — see the LICENSE file for details**.
 
 ## Acknowledgments.
 - Built as a final-year bachelor project
