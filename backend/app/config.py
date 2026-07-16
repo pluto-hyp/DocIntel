@@ -3,8 +3,6 @@ from pathlib import Path
 UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
 
-METADATA_FILE = UPLOAD_DIR / "_metadata.json"
-
 ALLOWED_TYPES = {
     ".pdf": "application/pdf",
     ".txt": "text/plain",

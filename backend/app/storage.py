@@ -1,23 +1,9 @@
-import json
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-
 from fastapi import HTTPException, UploadFile
 
-from app.config import UPLOAD_DIR, METADATA_FILE, ALLOWED_TYPES, MAX_FILE_SIZE
-
-
-def _load_metadata() -> dict:
-    if METADATA_FILE.exists():
-        with open(METADATA_FILE, "r") as f:
-            return json.load(f)
-    return {}
-
-
-def _save_metadata(data: dict) -> None:
-    with open(METADATA_FILE, "w") as f:
-        json.dump(data, f, indent=2)
+from app.config import UPLOAD_DIR, ALLOWED_TYPES, MAX_FILE_SIZE
 
 
 async def save_single_file(file: UploadFile) -> dict:
@@ -50,8 +36,7 @@ async def save_single_file(file: UploadFile) -> dict:
     with open(dest_path, "wb") as f:
         f.write(contents)
 
-    record = {
-        "file_id": file_id,
+    return {
         "original_filename": file.filename,
         "stored_filename": safe_filename,
         "content_type": file.content_type,
@@ -60,27 +45,3 @@ async def save_single_file(file: UploadFile) -> dict:
         "uploaded_at": datetime.now(timezone.utc).isoformat(),
         "path": str(dest_path),
     }
-
-    store = _load_metadata()
-    store[file_id] = record
-    _save_metadata(store)
-
-    return record
-
-
-def get_metadata_store() -> dict:
-    return _load_metadata()
-
-
-def delete_file_record(file_id: str) -> None:
-    store = _load_metadata()
-    record = store.get(file_id)
-    if record is None:
-        raise HTTPException(status_code=404, detail="File not found")
-
-    path = Path(record["path"])
-    if path.exists():
-        path.unlink()
-
-    del store[file_id]
-    _save_metadata(store)
