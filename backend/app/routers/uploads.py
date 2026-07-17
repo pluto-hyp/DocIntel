@@ -8,12 +8,13 @@ from app.services.chunker import chunk_text
 from app.services.embedder import embed_chunks
 from app.services.supabase_client import (
     insert_document,
-    insert_chunks,
     update_document_status,
     get_all_documents,
     get_document,
     delete_document,
 )
+
+from app.services.vector_store import store_chunks
 
 router = APIRouter(prefix="", tags=["uploads"])
 
@@ -33,7 +34,7 @@ async def _process_and_store(record: dict) -> dict:
             )
 
         embeddings = embed_chunks(chunks)
-        insert_chunks(document_id, chunks, embeddings)
+        chunks_stored = store_chunks(document_id, chunks, embeddings)
         update_document_status(document_id, "embedded")
 
     except ParsingError as e:

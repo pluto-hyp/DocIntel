@@ -25,23 +25,6 @@ def insert_document(record: dict) -> str:
     return result.data[0]["id"]
 
 
-def insert_chunks(document_id: str, chunks: List[str], embeddings: List[List[float]]) -> None:
-    if len(chunks) != len(embeddings):
-        raise ValueError("chunks and embeddings must be the same length")
-
-    rows = [
-        {
-            "document_id": document_id,
-            "chunk_index": i,
-            "content": chunk,
-            "embedding": embedding,
-        }
-        for i, (chunk, embedding) in enumerate(zip(chunks, embeddings))
-    ]
-
-    supabase.table("chunks").insert(rows).execute()
-
-
 def update_document_status(document_id: str, status: str) -> None:
     supabase.table("documents").update({"status": status}).eq("id", document_id).execute()
 
