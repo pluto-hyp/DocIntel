@@ -2,10 +2,8 @@ from pathlib import Path
 
 import fitz  # PyMuPDF
 from docx import Document
+from app.models.parsing_error import ParsingError
 
-
-class ParsingError(Exception):
-    """Raised when a file can't be parsed into text"""
 
 
 def extract_text(file_path: str | Path) -> str:
