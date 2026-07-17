@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from app.models import ChatRequest, Source, ChatResponse
+from app.models.chats import ChatRequest, Source, ChatResponse
 from app.services.retriever import retrieve_relevant_chunks_for_document
 from app.services.generator import generate_answer
 from app.services.supabase_client import get_document
