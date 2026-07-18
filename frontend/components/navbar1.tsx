@@ -1,6 +1,7 @@
 "use client";
 
-import { Book, Menu, Sunset, Trees, Zap } from "lucide-react";
+import { FileText, Menu, MessageSquare, Sparkles, Library } from "lucide-react";
+import Image from "next/image";
 
 import {
   Accordion,
@@ -38,8 +39,6 @@ interface Navbar1Props {
   className?: string;
   logo?: {
     url: string;
-    src: string;
-    alt: string;
     title: string;
     className?: string;
   };
@@ -58,86 +57,53 @@ interface Navbar1Props {
 
 const Navbar1 = ({
   logo = {
-    url: "https://www.shadcnblocks.com",
-    src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/shadcnblockscom-icon.svg",
-    alt: "logo",
-    title: "Shadcnblocks.com",
+    url: "/",
+    title: "DocIntel",
   },
   menu = [
-    { title: "Home", url: "#" },
+    { title: "Home", url: "/" },
     {
-      title: "Products",
+      title: "Product",
       url: "#",
       items: [
         {
-          title: "Blog",
-          description: "The latest industry news, updates, and info",
-          icon: <Book className="size-5 shrink-0" />,
-          url: "#",
+          title: "Upload Documents",
+          description: "Drag and drop PDFs, DOCX, or TXT files to get started",
+          icon: <FileText className="size-5 shrink-0" />,
+          url: "/upload",
         },
         {
-          title: "Company",
-          description: "Our mission is to innovate and empower the world",
-          icon: <Trees className="size-5 shrink-0" />,
-          url: "#",
+          title: "Ask Questions",
+          description: "Chat with your documents and get answers grounded in the source",
+          icon: <MessageSquare className="size-5 shrink-0" />,
+          url: "#how-it-works",
         },
         {
-          title: "Careers",
-          description: "Browse job listing and discover our workspace",
-          icon: <Sunset className="size-5 shrink-0" />,
-          url: "#",
+          title: "Your Library",
+          description: "Browse and manage everything you've uploaded",
+          icon: <Library className="size-5 shrink-0" />,
+          url: "/library",
         },
         {
-          title: "Support",
-          description:
-            "Get in touch with our support team or visit our community forums",
-          icon: <Zap className="size-5 shrink-0" />,
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Resources",
-      url: "#",
-      items: [
-        {
-          title: "Help Center",
-          description: "Get all the answers you need right here",
-          icon: <Zap className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Contact Us",
-          description: "We are here to help you with any questions you have",
-          icon: <Sunset className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Status",
-          description: "Check the current status of our services and APIs",
-          icon: <Trees className="size-5 shrink-0" />,
-          url: "#",
-        },
-        {
-          title: "Terms of Service",
-          description: "Our terms and conditions for using our services",
-          icon: <Book className="size-5 shrink-0" />,
-          url: "#",
+          title: "How It Works",
+          description: "See how DocIntel turns files into answers",
+          icon: <Sparkles className="size-5 shrink-0" />,
+          url: "#how-it-works",
         },
       ],
     },
     {
       title: "Pricing",
-      url: "#",
+      url: "#pricing",
     },
     {
-      title: "Blog",
-      url: "#",
+      title: "FAQ",
+      url: "#faq",
     },
   ],
   auth = {
-    login: { title: "Login", url: "#" },
-    signup: { title: "Sign up", url: "#" },
+    login: { title: "Sign In", url: "/login" },
+    signup: { title: "Get Started", url: "/upload" },
   },
   className,
 }: Navbar1Props) => {
@@ -149,11 +115,7 @@ const Navbar1 = ({
           <div className="flex items-center gap-6">
             {/* Logo */}
             <a href={logo.url} className="flex items-center gap-2">
-              <img
-                src={logo.src}
-                className="max-h-8 dark:invert"
-                alt={logo.alt}
-              />
+              <Image src="/logo.png" alt="DocIntel logo" width={24} height={24} />
               <span className="text-lg font-semibold tracking-tighter">
                 {logo.title}
               </span>
@@ -177,11 +139,10 @@ const Navbar1 = ({
           <div className="flex items-center justify-between">
             {/* Logo */}
             <a href={logo.url} className="flex items-center gap-2">
-              <img
-                src={logo.src}
-                className="max-h-8 dark:invert"
-                alt={logo.alt}
-              />
+              <FileText className="size-6" />
+              <span className="text-lg font-semibold tracking-tighter">
+                {logo.title}
+              </span>
             </a>
             <Sheet>
               <SheetTrigger render={<Button variant="outline" size="icon" />}><Menu className="size-4" /></SheetTrigger>
@@ -189,11 +150,10 @@ const Navbar1 = ({
                 <SheetHeader>
                   <SheetTitle>
                     <a href={logo.url} className="flex items-center gap-2">
-                      <img
-                        src={logo.src}
-                        className="max-h-8 dark:invert"
-                        alt={logo.alt}
-                      />
+                      <FileText className="size-6" />
+                      <span className="text-lg font-semibold tracking-tighter">
+                        {logo.title}
+                      </span>
                     </a>
                   </SheetTitle>
                 </SheetHeader>

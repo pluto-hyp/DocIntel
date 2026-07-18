@@ -42,7 +42,7 @@ const defaultProps: Testimonial9Props = {
       role: "CEO & Founder",
       avatar: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar3.jpg",
       content:
-        "This component library has completely transformed how we build products. We shipped our entire customer-facing dashboard in half the time it would have taken with our old workflow, and the design consistency across every page was noticeably better.",
+        "This document assistant has completely transformed how we review contracts. We reviewed our entire vendor agreement in half the time it would have taken with our old process, and the accuracy of every answer was noticeably better.",
       link: "#",
       icon: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/placeholder/testimonials/social-network-icons/x-icon.svg",
     },
@@ -78,7 +78,7 @@ const defaultProps: Testimonial9Props = {
       role: "Tech Lead",
       avatar: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar18.jpg",
       content:
-        "We evaluated five UI libraries over two quarters before settling on this one. What set it apart was the balance between opinionated defaults and customization flexibility. Every component felt production-ready out of the box.",
+        "We evaluated five document tools over two quarters before settling on this one. What set it apart was the balance between answer accuracy and retrieval speed. Every response felt reliable enough to cite directly.",
       link: "#",
       icon: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/placeholder/testimonials/social-network-icons/instagram-icon.svg",
     },
@@ -102,7 +102,7 @@ const defaultProps: Testimonial9Props = {
       role: "Full Stack Developer",
       avatar: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/avatars/avatar25.jpg",
       content:
-        "The TypeScript support is best-in-class. Autocomplete just works, prop types catch mistakes before they hit production, and the DX is genuinely enjoyable. I used to dread building forms and data tables — now they take a fraction of the time. The generics on the table component alone are worth the switch.",
+        "The retrieval accuracy is best-in-class. Search just works, source citations catch errors before they reach my team, and the workflow is genuinely enjoyable. I used to dread digging through contracts and reports — now they take a fraction of the time. The source links on every answer alone are worth the switch.",
       link: "#",
       icon: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/placeholder/testimonials/social-network-icons/x-icon.svg",
     },
