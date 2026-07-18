@@ -25,10 +25,12 @@ interface PricingCards2CardsPlan {
   button: {
     text: string;
     url: string;
+    disabled?: boolean;
   };
   highlighted?: boolean;
   featureListLabel?: string;
   image?: string;
+  badge?: string;
 }
 
 interface PricingCards2CardsProps {
@@ -43,44 +45,44 @@ type Props = Partial<Pricing2Props>;
 
 const defaultProps: Pricing2Props = {
   heading: "Pricing",
-  description: "Check out our affordable pricing plans",
+  description: "Start for free. Upgrade when you need more.",
   plans: [
     {
       name: "Free",
-      image: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/placeholder/pricing-plans/plan1.svg",
-      description: "For individuals getting started",
+      description: "For trying DocIntel out",
       monthlyPrice: "$0",
       yearlyPrice: "$0",
       features: [
-        "Single user",
-        "Basic components library",
+        "5 documents per month",
+        "PDF, DOCX, and TXT support",
+        "Unlimited questions per document",
+        "Source citations on every answer",
         "Community support",
-        "1GB storage space",
       ],
       button: {
         text: "Get Started",
-        url: "https://shadcnblocks.com",
+        url: "/upload",
       },
     },
     {
       name: "Pro",
-      image: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/placeholder/pricing-plans/plan2.svg",
-      description: "For professionals",
-      monthlyPrice: "$49",
-      yearlyPrice: "$359",
+      description: "For teams and heavy document workflows",
+      monthlyPrice: "$19",
+      yearlyPrice: "$149",
       features: [
-        "Up to 5 team members",
-        "Advanced components library",
+        "Unlimited documents",
+        "Faster processing priority",
+        "Team workspaces",
+        "Chat history across sessions",
         "Priority support",
-        "2GB storage space",
-        "Team collaboration",
-        "Custom branding",
       ],
       button: {
-        text: "Purchase",
-        url: "https://shadcnblocks.com",
+        text: "Coming Soon",
+        url: "#",
+        disabled: true,
       },
       highlighted: true,
+      badge: "Coming Soon",
     },
   ],
 };
@@ -123,8 +125,13 @@ const Pricing2 = (props: Props) => {
                 )}
               >
                 <CardHeader className="gap-0.5">
-                  <CardTitle>
+                  <CardTitle className="flex items-center gap-2">
                     <p className="text-lg font-semibold">{plan.name}</p>
+                    {plan.badge && (
+                      <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                        {plan.badge}
+                      </span>
+                    )}
                   </CardTitle>
                   <div className="mb-5 flex min-w-0 flex-wrap items-end gap-x-1">
                     <span className="min-w-0 text-4xl font-medium tracking-tight">
@@ -158,7 +165,19 @@ const Pricing2 = (props: Props) => {
                   </ul>
                 </CardContent>
                 <CardFooter className="mt-auto">
-                  <Button className="w-full" variant={plan.highlighted ? "default" : "outline"} render={<a href={plan.button.url} target="_blank" />} nativeButton={false}>{plan.button.text}</Button>
+                  <Button
+                    className="w-full"
+                    variant={plan.highlighted ? "default" : "outline"}
+                    disabled={plan.button.disabled}
+                    render={
+                      plan.button.disabled ? undefined : (
+                        <a href={plan.button.url} />
+                      )
+                    }
+                    nativeButton={plan.button.disabled ? true : false}
+                  >
+                    {plan.button.text}
+                  </Button>
                 </CardFooter>
               </Card>
             ))}
@@ -170,3 +189,4 @@ const Pricing2 = (props: Props) => {
 };
 
 export { Pricing2 };
+

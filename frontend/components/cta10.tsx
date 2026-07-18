@@ -23,17 +23,17 @@ interface Cta10Props extends CtaSimpleProps {}
 type Props = Partial<Cta10Props>;
 
 const defaultProps: Cta10Props = {
-  heading: "Call to Action",
+  heading: "Ready to get answers from your documents?",
   description:
-    "Get access to our collection of pre-built blocks and components today.",
+    "Upload your first file and start asking questions in under a minute. No credit card required.",
   buttons: {
     primary: {
-      text: "Get Access",
-      url: "https://shadcnblocks.com",
+      text: "Get Started Free",
+      url: "/upload",
     },
     secondary: {
-      text: "Schedule a Demo",
-      url: "https://shadcnblocks.com",
+      text: "See How It Works",
+      url: "#how-it-works",
     },
   },
 };

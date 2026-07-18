@@ -1,16 +1,10 @@
 import {
-  Blocks,
-  ChartLine,
-  Globe,
-  Layers,
-  Lock,
-  Palette,
-  Rocket,
-  Settings,
-  Shield,
-  Sparkles,
-  Workflow,
+  FileText,
+  Search,
+  ShieldCheck,
+  Quote,
   Zap,
+  Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -43,85 +37,49 @@ interface Feature43Props extends FeatureIconListProps {}
 type Props = Partial<Feature43Props>;
 
 const defaultProps: Feature43Props = {
-  heading: "Build faster with production ready features",
+  heading: "Everything you need to understand your documents",
   features: [
     {
+      icon: <FileText className="size-5" />,
+      title: "Any Format, One Place",
+      description:
+        "Upload PDFs, Word documents, or plain text files. DocIntel parses them all the same way, so you never have to think about the format.",
+    },
+    {
+      icon: <Search className="size-5" />,
+      title: "Semantic Search",
+      description:
+        "DocIntel finds the passages that actually answer your question by meaning, not just keyword matching — so vague or differently-worded questions still find the right answer.",
+    },
+    {
+      icon: <ShieldCheck className="size-5" />,
+      title: "Grounded Answers Only",
+      description:
+        "Answers are generated strictly from your uploaded content. If it's not in the document, DocIntel tells you it doesn't know instead of guessing.",
+    },
+    {
+      icon: <Quote className="size-5" />,
+      title: "Sources You Can Verify",
+      description:
+        "Every answer comes with the exact passages it was drawn from, so you can double-check the source yourself in one click.",
+    },
+    {
       icon: <Zap className="size-5" />,
-      title: "Full Source Code",
+      title: "Fast Retrieval",
       description:
-        "Every block ships as plain React you own. No runtime dependency, no SDK lock-in, just copy and customize.",
-    },
-    {
-      icon: <Palette className="size-5" />,
-      title: "Responsive Design",
-      description:
-        "Every block adapts seamlessly from mobile to desktop with Tailwind's mobile-first utility classes.",
-    },
-    {
-      icon: <Shield className="size-5" />,
-      title: "Accessibility & Usability",
-      description:
-        "Built on Radix UI primitives with proper ARIA attributes, keyboard navigation, and focus management.",
-    },
-    {
-      icon: <Settings className="size-5" />,
-      title: "TypeScript Native",
-      description:
-        "Fully typed props and interfaces so your editor catches issues before they reach production.",
-    },
-    {
-      icon: <Layers className="size-5" />,
-      title: "Customizable",
-      description:
-        "Override any prop, swap icons, adjust spacing — every block is designed to be extended, not locked down.",
-    },
-    {
-      icon: <Rocket className="size-5" />,
-      title: "Production Ready",
-      description:
-        "Battle-tested in real projects. No placeholder hacks, no lorem ipsum — clean code you can ship today.",
-    },
-    {
-      icon: <Blocks className="size-5" />,
-      title: "Registry Compatible",
-      description:
-        "Install blocks directly with the shadcn CLI. Dependencies and registry items are listed in every block's MDX.",
-    },
-    {
-      icon: <Globe className="size-5" />,
-      title: "Framework Agnostic",
-      description:
-        "Plain ESM + React that works with Next.js, Vite, Remix, and Astro without any Shadcnblocks SDK.",
-    },
-    {
-      icon: <ChartLine className="size-5" />,
-      title: "Consistent Spacing",
-      description:
-        "Shared section padding, container widths, and gap scales so blocks stack into cohesive pages.",
-    },
-    {
-      icon: <Sparkles className="size-5" />,
-      title: "Theme Tokens",
-      description:
-        "All colors come from your shadcn/ui theme — foreground, muted, primary, card — no hardcoded values.",
-    },
-    {
-      icon: <Workflow className="size-5" />,
-      title: "Copy Paste Workflow",
-      description:
-        "Browse the explorer, preview with your theme, then copy the code directly into your project.",
+        "Vector search pulls the most relevant chunks of your document in milliseconds, no matter how long the file is.",
     },
     {
       icon: <Lock className="size-5" />,
-      title: "Open Source",
+      title: "Private by Default",
       description:
-        "MIT-licensed source code you own completely. Fork it, modify it, sell products built with it.",
+        "Your documents are yours. Nothing you upload is used to train models or shared with anyone else.",
     },
   ],
   buttons: {
     primary: {
-      text: "Browse Components",
-      url: "https://www.shadcnblocks.com",
+      text: "Upload Your First Document",
+      url: "/upload",
     },
   },
 };
@@ -136,7 +94,7 @@ const Feature43 = (props: Props) => {
   const items = (features ?? []).slice(0, MAX_FEATURES);
 
   return (
-    <section className={cn("py-32", className)}>
+    <section id="how-it-works" className={cn("py-32", className)}>
       <div className="container">
         {heading && (
           <div className="mx-auto mb-16 max-w-3xl text-center">

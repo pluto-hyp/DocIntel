@@ -1,15 +1,4 @@
-import {
-  FaFacebook,
-  FaGithub,
-  FaInstagram,
-  FaLinkedin,
-  FaTwitter,
-} from "react-icons/fa";
-import {
-  Logo,
-  LogoImageDesktop,
-  LogoImageMobile,
-} from "@/components/logo";
+import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
@@ -44,53 +33,40 @@ type Props = Partial<Footer2Props>;
 
 const defaultProps: Footer2Props = {
   logo: {
-    url: "https://www.shadcnblocks.com",
-    src: "/images/logo/shadcnblocks-logo-word.svg",
-    alt: "logo",
-    title: "Shadcnblocks.com",
+    url: "/",
+    src: "/logo.png",
+    alt: "DocIntel logo",
+    title: "DocIntel",
   },
-  description: "Finely crafted blocks built with Shadcn UI.",
+  description:
+    "Upload a document, ask it anything, get grounded answers with sources.",
   sections: [
     {
       title: "Product",
       links: [
-        { name: "Overview", href: "#" },
-        { name: "Pricing", href: "#" },
-        { name: "Marketplace", href: "#" },
-        { name: "Features", href: "#" },
-        { name: "Integrations", href: "#" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { name: "About", href: "#" },
-        { name: "Team", href: "#" },
-        { name: "Blog", href: "#" },
-        { name: "Careers", href: "#" },
-        { name: "Contact", href: "#" },
+        { name: "Upload a Document", href: "/upload" },
+        { name: "Your Library", href: "/library" },
+        { name: "How It Works", href: "#how-it-works" },
+        { name: "Pricing", href: "#pricing" },
       ],
     },
     {
       title: "Support",
       links: [
-        { name: "Help center", href: "#" },
-        { name: "Documentation", href: "#" },
-        { name: "Status", href: "#" },
-        { name: "Community", href: "#" },
+        { name: "FAQ", href: "#faq" },
+        { name: "Contact Us", href: "mailto:support@docintel.com" },
       ],
     },
     {
-      title: "Resources",
+      title: "Connect",
       links: [
-        { name: "Guides", href: "#" },
-        { name: "Templates", href: "#" },
-        { name: "Sales", href: "#" },
-        { name: "Advertise", href: "#" },
+        { name: "GitHub", href: "https://github.com/pluto-hyp" },
+        { name: "LinkedIn", href: "https://www.linkedin.com/in/melouich" },
+        { name: "Portfolio", href: "https://elouichouanimouad.com" },
       ],
     },
   ],
-  copyright: "© 2024 Shadcnblocks.com. All rights reserved.",
+  copyright: `© ${new Date().getFullYear()} DocIntel. All rights reserved.`,
   legalLinks: [
     { name: "Terms and Conditions", href: "#" },
     { name: "Privacy Policy", href: "#" },
@@ -111,39 +87,53 @@ const Footer2 = (props: Props) => {
     <section className={cn("py-32", className)}>
       <div className="container mx-auto">
         <footer>
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-6">
-            <div className="col-span-2 mb-8 lg:mb-0">
-              <div className="flex items-center lg:justify-start">
-                <a href={logo?.url}>
-                  <img
-                    src={logo?.src}
-                    alt={logo?.alt}
-                    title={logo?.title}
-                    className="h-7 dark:invert"
+          <div className="flex flex-col gap-8 lg:flex-row lg:justify-between">
+            <div className="max-w-sm">
+              <div className="flex items-center gap-2 lg:justify-start">
+                <a href={logo?.url} className="flex items-center gap-2">
+                  <Image
+                    src={logo?.src ?? "/logo.png"}
+                    alt={logo?.alt ?? "logo"}
+                    width={28}
+                    height={28}
                   />
+                  <span className="font-semibold tracking-tight">
+                    {logo?.title}
+                  </span>
                 </a>
               </div>
               <p className="mt-4 text-sm font-medium text-muted-foreground">
                 {description}
               </p>
             </div>
-            {visibleSections.map((section, sectionIdx) => (
-              <div key={sectionIdx}>
-                <h3 className="mb-4 text-sm font-semibold tracking-tight">
-                  {section.title}
-                </h3>
-                <ul className="space-y-4 text-sm text-muted-foreground">
-                  {section.links.map((link, linkIdx) => (
-                    <li
-                      key={linkIdx}
-                      className="font-medium hover:text-primary"
-                    >
-                      <a href={link.href}>{link.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:gap-16">
+              {visibleSections.map((section, sectionIdx) => (
+                <div key={sectionIdx}>
+                  <h3 className="mb-4 text-sm font-semibold tracking-tight">
+                    {section.title}
+                  </h3>
+                  <ul className="space-y-4 text-sm text-muted-foreground">
+                    {section.links.map((link, linkIdx) => {
+                      const isExternal = link.href.startsWith("http");
+                      return (
+                        <li
+                          key={linkIdx}
+                          className="font-medium hover:text-primary"
+                        >
+                          <a
+                            href={link.href}
+                            target={isExternal ? "_blank" : undefined}
+                            rel={isExternal ? "noopener noreferrer" : undefined}
+                          >
+                            {link.name}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="mt-8 flex flex-col justify-between gap-4 border-t border-border pt-8 text-xs font-medium text-muted-foreground md:flex-row md:items-center">
             <p>{copyright}</p>

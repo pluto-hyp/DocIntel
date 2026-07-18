@@ -38,26 +38,25 @@ type Props = Partial<Hero1Props>;
 
 const defaultProps: Hero1Props = {
   badge: {
-    text: "Changelog v1.1",
-    announcement: "Check out our latest updates",
+    text: "Now in beta",
+    announcement: "Upload your first document free",
   },
-  heading: "Blocks Built With Shadcn & Tailwind",
+  heading: "Ask your documents anything",
   description:
-    "Finely crafted components built with React, Tailwind and shadcn/ui. Developers can copy and paste these blocks directly into their project.",
+    "Upload a PDF, DOCX, or TXT file and get instant, grounded answers — with sources cited back to the exact passage. No more scrolling through pages looking for one paragraph.",
   buttons: {
     primary: {
-      text: "Browse Components",
-      url: "https://shadcnblocks.com",
+      text: "Get Started",
+      url: "/upload",
     },
     secondary: {
-      text: "View GitHub",
-      url: "https://shadcnblocks.com",
+      text: "See How It Works",
+      url: "#how-it-works",
     },
   },
   image: {
-    src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/saas-hero/saas-hero-1-16x9.png",
-    srcDark: "https://deifkwefumgah.cloudfront.net/shadcnblocks/image-set/modern/saas-hero/saas-hero-1-16x9-dark.png",
-    alt: "Hero Image Placeholder",
+    src: "https://cdn.dribbble.com/userupload/10972589/file/original-de2339f25f4fe0fe7248988de8237c8b.png?resize=752x&vertical=center",
+    alt: "DocIntel chat interface showing a document conversation",
   },
 };
 
@@ -98,19 +97,19 @@ const Hero1 = (props: Props) => {
               <img
                 src={image.src}
                 alt={image.alt}
-                className="aspect-video w-full rounded-md border border-border object-cover object-top dark:hidden"
+                className="aspect-video w-full rounded-md border border-border object-cover object-bottom dark:hidden"
               />
               <img
                 src={image.srcDark}
                 alt={image.alt}
-                className="hidden aspect-video w-full rounded-md border border-border object-cover object-top dark:block"
+                className="hidden aspect-video w-full rounded-md border border-border object-cover object-bottom dark:block"
               />
             </>
           ) : (
             <img
               src={image.src}
               alt={image.alt}
-              className="aspect-video w-full rounded-md border border-border object-cover object-top"
+              className="aspect-video w-full rounded-md border border-border object-cover object-bottom"
             />
           )}
         </div>
