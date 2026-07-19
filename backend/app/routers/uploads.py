@@ -1,11 +1,12 @@
 from typing import List
-from fastapi import APIRouter, UploadFile, File, HTTPException, status
+from fastapi import APIRouter, UploadFile, File, HTTPException, status, Depends
 
 from app.config import UPLOAD_DIR
 from app.storage import save_single_file
 from app.services.parser import extract_text, ParsingError
 from app.services.chunker import chunk_text
 from app.services.embedder import embed_chunks
+from app.services.vector_store import store_chunks
 from app.services.supabase_client import (
     insert_document,
     update_document_status,
@@ -13,14 +14,13 @@ from app.services.supabase_client import (
     get_document,
     delete_document,
 )
-
-from app.services.vector_store import store_chunks
+from app.dependencies.auth import get_current_user_id
 
 router = APIRouter(prefix="", tags=["uploads"])
 
 
-async def _process_and_store(record: dict) -> dict:
-    document_id = insert_document(record)
+async def _process_and_store(record: dict, user_id: str) -> dict:
+    document_id = insert_document(record, user_id)
 
     try:
         text = extract_text(record["path"])
@@ -49,23 +49,29 @@ async def _process_and_store(record: dict) -> dict:
     return {
         "document_id": document_id,
         "original_filename": record["original_filename"],
-        "chunks_created": len(chunks),
+        "chunks_created": chunks_stored,
     }
 
 
 @router.post("/upload", status_code=status.HTTP_201_CREATED)
-async def upload_file(file: UploadFile = File(...)):
+async def upload_file(
+    file: UploadFile = File(...),
+    user_id: str = Depends(get_current_user_id),
+):
     record = await save_single_file(file)
-    return await _process_and_store(record)
+    return await _process_and_store(record, user_id)
 
 
 @router.post("/upload/batch", status_code=status.HTTP_201_CREATED)
-async def upload_files(files: List[UploadFile] = File(...)):
+async def upload_files(
+    files: List[UploadFile] = File(...),
+    user_id: str = Depends(get_current_user_id),
+):
     results = []
     for file in files:
         try:
             record = await save_single_file(file)
-            result = await _process_and_store(record)
+            result = await _process_and_store(record, user_id)
             results.append({"status": "ok", **result})
         except HTTPException as e:
             results.append({
@@ -77,22 +83,28 @@ async def upload_files(files: List[UploadFile] = File(...)):
 
 
 @router.get("/files")
-async def list_files():
-    documents = get_all_documents()
+async def list_files(user_id: str = Depends(get_current_user_id)):
+    documents = get_all_documents(user_id)
     return {"count": len(documents), "files": documents}
 
 
 @router.get("/files/{file_id}")
-async def get_file_metadata(file_id: str):
-    document = get_document(file_id)
+async def get_file_metadata(
+    file_id: str,
+    user_id: str = Depends(get_current_user_id),
+):
+    document = get_document(file_id, user_id)
     if document is None:
         raise HTTPException(status_code=404, detail="File not found")
     return document
 
 
 @router.delete("/files/{file_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_file(file_id: str):
-    document = get_document(file_id)
+async def delete_file(
+    file_id: str,
+    user_id: str = Depends(get_current_user_id),
+):
+    document = get_document(file_id, user_id)
     if document is None:
         raise HTTPException(status_code=404, detail="File not found")
 
@@ -100,4 +112,4 @@ async def delete_file(file_id: str):
     if path.exists():
         path.unlink()
 
-    delete_document(file_id)
+    delete_document(file_id, user_id)
