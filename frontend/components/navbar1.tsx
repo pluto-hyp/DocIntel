@@ -102,7 +102,7 @@ const Navbar1 = ({
     },
   ],
   auth = {
-    login: { title: "Sign In", url: "#" },
+    login: { title: "Sign In", url: "/login" },
     signup: { title: "Get Started", url: "/upload" },
   },
   className,
