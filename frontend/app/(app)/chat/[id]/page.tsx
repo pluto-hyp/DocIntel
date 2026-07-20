@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useParams } from "next/navigation"
 import { fetchDocument, sendChatMessage, type ChatSource, type DocumentRecord } from "@/lib/api"
+import ReactMarkdown from "react-markdown"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -121,7 +122,22 @@ export default function ChatPage() {
                   : "bg-muted"
               }`}
             >
-              <p className="whitespace-pre-wrap text-sm">{message.content}</p>
+              <div className="text-sm [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+                <ReactMarkdown
+                    components={{
+                    p: ({ children }) => <p className="mb-2 leading-relaxed">{children}</p>,
+                    ul: ({ children }) => <ul className="mb-2 list-disc space-y-1 pl-5">{children}</ul>,
+                    ol: ({ children }) => <ol className="mb-2 list-decimal space-y-1 pl-5">{children}</ol>,
+                    li: ({ children }) => <li>{children}</li>,
+                    strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+                    code: ({ children }) => (
+                        <code className="rounded bg-background/50 px-1 py-0.5 text-xs">{children}</code>
+                    ),
+                    }}
+                >
+                    {message.content}
+                </ReactMarkdown>
+              </div>
               {message.sources && message.sources.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5 border-t border-border/50 pt-2">
                   {message.sources.map((source, j) => (
