@@ -131,3 +131,15 @@ export async function sendChatMessage(
 
   return res.json();
 }
+
+export async function deleteAccount(): Promise<void> {
+  const headers = await getAuthHeader();
+  const res = await fetch(`${API_URL}/account`, {
+    method: "DELETE",
+    headers,
+  });
+
+  if (!res.ok) {
+    throw new Error(`Failed to delete account (${res.status})`);
+  }
+}
