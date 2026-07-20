@@ -1,7 +1,7 @@
 from typing import List
 from fastapi import APIRouter, UploadFile, File, HTTPException, status, Depends
 
-from app.config import UPLOAD_DIR
+from app.config import UPLOAD_DIR, FREE_TIER_MONTHLY_LIMIT
 from app.storage import save_single_file
 from app.services.parser import extract_text, ParsingError
 from app.services.chunker import chunk_text
@@ -13,6 +13,7 @@ from app.services.supabase_client import (
     get_all_documents,
     get_document,
     delete_document,
+    count_documents_this_month,
 )
 from app.dependencies.auth import get_current_user_id
 
@@ -58,6 +59,16 @@ async def upload_file(
     file: UploadFile = File(...),
     user_id: str = Depends(get_current_user_id),
 ):
+    current_count = count_documents_this_month(user_id)
+    if current_count >= FREE_TIER_MONTHLY_LIMIT:
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                f"You've reached your {FREE_TIER_MONTHLY_LIMIT} document/month "
+                f"limit on the Free plan. Upgrade to Pro for unlimited uploads."
+            ),
+        )
+
     record = await save_single_file(file)
     return await _process_and_store(record, user_id)
 
@@ -67,18 +78,30 @@ async def upload_files(
     files: List[UploadFile] = File(...),
     user_id: str = Depends(get_current_user_id),
 ):
+    current_count = count_documents_this_month(user_id)
     results = []
+
     for file in files:
+        if current_count >= FREE_TIER_MONTHLY_LIMIT:
+            results.append({
+                "status": "error",
+                "original_filename": file.filename,
+                "detail": f"Monthly limit of {FREE_TIER_MONTHLY_LIMIT} documents reached.",
+            })
+            continue
+
         try:
             record = await save_single_file(file)
             result = await _process_and_store(record, user_id)
             results.append({"status": "ok", **result})
+            current_count += 1
         except HTTPException as e:
             results.append({
                 "status": "error",
                 "original_filename": file.filename,
                 "detail": e.detail,
             })
+
     return {"results": results}
 
 

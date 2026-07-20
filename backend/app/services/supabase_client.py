@@ -1,5 +1,6 @@
 import os
 from typing import List
+from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 from supabase import create_client, Client
@@ -63,3 +64,22 @@ def delete_auth_user(user_id: str) -> None:
     up back in Step 4 — no separate cleanup needed here.
     """
     supabase.auth.admin.delete_user(user_id)
+
+
+def count_documents_this_month(user_id: str) -> int:
+    """
+    Counts how many documents this user has uploaded since the start of
+    the current calendar month (UTC), regardless of processing status.
+    """
+    now = datetime.now(timezone.utc)
+    start_of_month = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+
+    result = (
+        supabase.table("documents")
+        .select("id", count="exact")
+        .eq("auth_user_id", user_id)
+        .gte("uploaded_at", start_of_month.isoformat())
+        .execute()
+    )
+
+    return result.count or 0
