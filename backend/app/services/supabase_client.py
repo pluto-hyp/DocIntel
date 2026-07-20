@@ -54,3 +54,12 @@ def get_document(document_id: str, user_id: str) -> dict | None:
 
 def delete_document(document_id: str, user_id: str) -> None:
     supabase.table("documents").delete().eq("id", document_id).eq("auth_user_id", user_id).execute()
+
+
+def delete_auth_user(user_id: str) -> None:
+    """
+    Deletes the user from Supabase Auth. Their documents and chunks are
+    removed automatically via the ON DELETE CASCADE on auth_user_id set
+    up back in Step 4 — no separate cleanup needed here.
+    """
+    supabase.auth.admin.delete_user(user_id)
