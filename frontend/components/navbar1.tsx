@@ -98,7 +98,7 @@ const Navbar1 = ({
     },
     {
       title: "FAQ",
-      url: "#faq",
+      url: "/faq",
     },
   ],
   auth = {
@@ -139,7 +139,7 @@ const Navbar1 = ({
           <div className="flex items-center justify-between">
             {/* Logo */}
             <a href={logo.url} className="flex items-center gap-2">
-              <FileText className="size-6" />
+              <Image src="/logo.png" alt="DocIntel logo" width={24} height={24} />
               <span className="text-lg font-semibold tracking-tighter">
                 {logo.title}
               </span>
@@ -150,7 +150,7 @@ const Navbar1 = ({
                 <SheetHeader>
                   <SheetTitle>
                     <a href={logo.url} className="flex items-center gap-2">
-                      <FileText className="size-6" />
+                      <Image src="/logo.png" alt="DocIntel logo" width={24} height={24} />
                       <span className="text-lg font-semibold tracking-tighter">
                         {logo.title}
                       </span>

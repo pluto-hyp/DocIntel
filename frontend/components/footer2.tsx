@@ -53,7 +53,7 @@ const defaultProps: Footer2Props = {
     {
       title: "Support",
       links: [
-        { name: "FAQ", href: "#faq" },
+        { name: "FAQ", href: "/faq" },
         { name: "Contact Us", href: "mailto:support@docintel.com" },
       ],
     },
@@ -68,7 +68,7 @@ const defaultProps: Footer2Props = {
   ],
   copyright: `© ${new Date().getFullYear()} DocIntel. All rights reserved.`,
   legalLinks: [
-    { name: "Terms and Conditions", href: "#" },
+    { name: "Terms and Conditions", href: "/terms" },
     { name: "Privacy Policy", href: "#" },
   ],
 };
