@@ -46,7 +46,7 @@ const defaultProps: Footer2Props = {
       links: [
         { name: "Upload a Document", href: "/upload" },
         { name: "Your Library", href: "/library" },
-        { name: "How It Works", href: "#how-it-works" },
+        { name: "How It Works", href: "/how-it-works" },
         { name: "Pricing", href: "#pricing" },
       ],
     },
@@ -69,7 +69,7 @@ const defaultProps: Footer2Props = {
   copyright: `© ${new Date().getFullYear()} DocIntel. All rights reserved.`,
   legalLinks: [
     { name: "Terms and Conditions", href: "/terms" },
-    { name: "Privacy Policy", href: "#" },
+    { name: "Privacy Policy", href: "/privacy" },
   ],
 };
 

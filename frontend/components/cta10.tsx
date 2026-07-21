@@ -33,7 +33,7 @@ const defaultProps: Cta10Props = {
     },
     secondary: {
       text: "See How It Works",
-      url: "#how-it-works",
+      url: "/how-it-works",
     },
   },
 };

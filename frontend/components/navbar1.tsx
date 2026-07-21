@@ -88,7 +88,7 @@ const Navbar1 = ({
           title: "How It Works",
           description: "See how DocIntel turns files into answers",
           icon: <Sparkles className="size-5 shrink-0" />,
-          url: "#how-it-works",
+          url: "/how-it-works",
         },
       ],
     },
