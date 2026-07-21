@@ -51,7 +51,7 @@ const defaultProps: Hero1Props = {
     },
     secondary: {
       text: "See How It Works",
-      url: "#how-it-works",
+      url: "/how-it-works",
     },
   },
   image: {
