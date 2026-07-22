@@ -1,8 +1,8 @@
 from typing import List
 from fastapi import APIRouter, UploadFile, File, HTTPException, status, Depends
 
-from app.config import UPLOAD_DIR, FREE_TIER_MONTHLY_LIMIT
-from app.storage import save_single_file
+from app.config import FREE_TIER_MONTHLY_LIMIT
+from app.storage import save_single_file, STORAGE_BUCKET
 from app.services.parser import extract_text, ParsingError
 from app.services.chunker import chunk_text
 from app.services.embedder import embed_chunks
@@ -14,6 +14,7 @@ from app.services.supabase_client import (
     get_document,
     delete_document,
     count_documents_this_month,
+    supabase,
 )
 from app.dependencies.auth import get_current_user_id
 
@@ -24,7 +25,7 @@ async def _process_and_store(record: dict, user_id: str) -> dict:
     document_id = insert_document(record, user_id)
 
     try:
-        text = extract_text(record["path"])
+        text = extract_text(record["content_bytes"], record["extension"])
         chunks = chunk_text(text)
 
         if not chunks:
@@ -69,7 +70,7 @@ async def upload_file(
             ),
         )
 
-    record = await save_single_file(file)
+    record = await save_single_file(file, user_id)
     return await _process_and_store(record, user_id)
 
 
@@ -91,7 +92,7 @@ async def upload_files(
             continue
 
         try:
-            record = await save_single_file(file)
+            record = await save_single_file(file, user_id)
             result = await _process_and_store(record, user_id)
             results.append({"status": "ok", **result})
             current_count += 1
@@ -131,8 +132,5 @@ async def delete_file(
     if document is None:
         raise HTTPException(status_code=404, detail="File not found")
 
-    path = UPLOAD_DIR / document["stored_filename"]
-    if path.exists():
-        path.unlink()
-
+    supabase.storage.from_(STORAGE_BUCKET).remove([document["storage_path"]])
     delete_document(file_id, user_id)

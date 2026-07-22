@@ -1,12 +1,16 @@
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+
 from fastapi import HTTPException, UploadFile
 
-from app.config import UPLOAD_DIR, ALLOWED_TYPES, MAX_FILE_SIZE
+from app.config import ALLOWED_TYPES, MAX_FILE_SIZE
+from app.services.supabase_client import supabase
+
+STORAGE_BUCKET = "documents"
 
 
-async def save_single_file(file: UploadFile) -> dict:
+async def save_single_file(file: UploadFile, user_id: str) -> dict:
     ext = Path(file.filename).suffix.lower()
     if ext not in ALLOWED_TYPES:
         raise HTTPException(
@@ -30,18 +34,27 @@ async def save_single_file(file: UploadFile) -> dict:
         raise HTTPException(status_code=400, detail=f"'{file.filename}' is empty")
 
     file_id = uuid.uuid4().hex
-    safe_filename = f"{file_id}{ext}"
-    dest_path = UPLOAD_DIR / safe_filename
+    stored_filename = f"{file_id}{ext}"
+    # Prefixing with user_id keeps each user's files in their own "folder"
+    # inside the bucket — makes cleanup and access control easier to reason
+    # about, since one user's path can never collide with another's.
+    storage_path = f"{user_id}/{stored_filename}"
 
-    with open(dest_path, "wb") as f:
-        f.write(contents)
+    supabase.storage.from_(STORAGE_BUCKET).upload(
+        storage_path,
+        bytes(contents),
+        file_options={"content-type": file.content_type or "application/octet-stream"},
+    )
 
     return {
         "original_filename": file.filename,
-        "stored_filename": safe_filename,
+        "stored_filename": stored_filename,
+        "storage_path": storage_path,
         "content_type": file.content_type,
         "extension": ext,
         "size_bytes": len(contents),
         "uploaded_at": datetime.now(timezone.utc).isoformat(),
-        "path": str(dest_path),
+        # Kept only for immediate in-memory parsing in this same request —
+        # never written to the database, never persisted anywhere.
+        "content_bytes": bytes(contents),
     }

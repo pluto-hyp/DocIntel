@@ -17,6 +17,7 @@ def insert_document(record: dict, user_id: str) -> str:
     result = supabase.table("documents").insert({
         "original_filename": record["original_filename"],
         "stored_filename": record["stored_filename"],
+        "storage_path": record["storage_path"],
         "content_type": record.get("content_type"),
         "extension": record["extension"],
         "size_bytes": record["size_bytes"],

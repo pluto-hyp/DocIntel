@@ -1,3 +1,4 @@
+import io
 from pathlib import Path
 
 import fitz  # PyMuPDF
@@ -6,37 +7,33 @@ from app.models.parsing_error import ParsingError
 
 
 
-def extract_text(file_path: str | Path) -> str:
-    path = Path(file_path)
-    if not path.exists():
-        raise FileNotFoundError(f"File not found: {path}")
-
-    ext = path.suffix.lower()
+def extract_text(content: bytes, extension: str) -> str:
+    ext = extension.lower()
 
     if ext == ".pdf":
-        return _extract_pdf(path)
+        return _extract_pdf(content)
     elif ext == ".docx":
-        return _extract_docx(path)
+        return _extract_docx(content)
     elif ext == ".txt":
-        return _extract_txt(path)
+        return _extract_txt(content)
     else:
         raise ParsingError(f"Unsupported file type: '{ext}'")
 
 
-def _extract_pdf(path: Path) -> str:
+def _extract_pdf(content: bytes) -> str:
     try:
         text_parts = []
-        with fitz.open(path) as doc:
+        with fitz.open(stream=content, filetype="pdf") as doc:
             for page in doc:
                 text_parts.append(page.get_text())
         return "\n".join(text_parts).strip()
     except Exception as e:
-        raise ParsingError(f"Failed to parse PDF '{path.name}': {e}") from e
+        raise ParsingError(f"Failed to parse PDF: {e}") from e
 
 
-def _extract_docx(path: Path) -> str:
+def _extract_docx(content: bytes) -> str:
     try:
-        doc = Document(path)
+        doc = Document(io.BytesIO(content))
         paragraphs = [p.text for p in doc.paragraphs]
 
         for table in doc.tables:
@@ -47,16 +44,13 @@ def _extract_docx(path: Path) -> str:
 
         return "\n".join(p for p in paragraphs if p.strip()).strip()
     except Exception as e:
-        raise ParsingError(f"Failed to parse DOCX '{path.name}': {e}") from e
+        raise ParsingError(f"Failed to parse DOCX: {e}") from e
 
 
-def _extract_txt(path: Path) -> str:
-    try:
-        for encoding in ("utf-8", "utf-16", "latin-1"):
-            try:
-                return path.read_text(encoding=encoding).strip()
-            except UnicodeDecodeError:
-                continue
-        return path.read_text(encoding="utf-8", errors="replace").strip()
-    except Exception as e:
-        raise ParsingError(f"Failed to parse TXT '{path.name}': {e}") from e
+def _extract_txt(content: bytes) -> str:
+    for encoding in ("utf-8", "utf-16", "latin-1"):
+        try:
+            return content.decode(encoding).strip()
+        except UnicodeDecodeError:
+            continue
+    return content.decode("utf-8", errors="replace").strip()
